@@ -1,0 +1,44 @@
+#root-markdown-editor {
+    flex: 1;
+    align-self: stretch;
+    margin: 0 10%;
+}
+
+.cm-editor {
+    background-color: var(--background-light);
+    box-shadow: 0 0 15px var(--shadow-dark);
+    height: 100%;
+    outline: none !important;
+}
+
+.cm-content {
+    color: var(--text-dark);
+}
+
+.cm-cursor {
+    border-left-color: var(--cursor-dark) !important;
+    border-left-width: 2px !important;
+}
+
+.cm-activeLine {
+    background-color: var(--active-line-dark) !important;
+}
+
+.cm-selectionBackground {
+    background-color: rgba(255, 0, 0, 0.5) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .cm-editor {
+        background-color: var(--background-dark);
+    }
+    .cm-content {
+        color: var(--text-light);
+    }
+    .cm-cursor {
+        border-left-color: var(--cursor-light) !important;
+    }
+    .cm-activeLine {
+        background-color: var(--active-line-light) !important;
+    }
+}
