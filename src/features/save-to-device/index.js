@@ -1,0 +1,1 @@
+export { saveToDevice } from "./model/save-to-device"

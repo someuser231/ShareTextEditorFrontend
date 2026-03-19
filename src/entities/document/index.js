@@ -1,0 +1,1 @@
+export { Dcoument } from "./model/document"

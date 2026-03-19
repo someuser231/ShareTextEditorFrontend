@@ -1,0 +1,1 @@
+export { checkAuthTokent } from "./check-auth-token"
