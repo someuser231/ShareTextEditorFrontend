@@ -1,11 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit"
-import { user } from "./types"
+import { userType } from "./types"
 
-const initialState = user({
+const initialState = userType({
     email: "",
     name: "",
-    password: "",
-    role: "guest"
+    token: "",
 })
 
 const userSlice = createSlice({

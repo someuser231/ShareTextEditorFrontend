@@ -1,3 +1,3 @@
-export { getUserState, getUserName } from "./model/selectors"
+export { getUserState, getUserName, getUserEmail, getUserToken } from "./model/selectors"
 export { userReducer, setUser } from "./model/slice"
-export { user } from "./model/types"
+export { userType } from "./model/types"

@@ -1,10 +1,26 @@
 import { Input, Button } from "@/shared/ui"
 import { useState } from "react"
 import { authByCredentials } from "../model/auth-by-credentials"
+import { useDispatch } from "react-redux"
+import { useNavigate } from "react-router"
 
 export function AuthByCredentials() {
     const [login, setLogin] = useState("")
     const [password, setPassword] = useState("")
+
+    const dispatch = useDispatch()
+    const navigate = useNavigate()
+
+    const handleLogin = async () => {
+        try {
+            const result = await dispatch(authByCredentials({name: login, password: password})).unwrap()
+            return (
+                navigate("/account", {replace: true})
+            )
+        } catch (err) {
+            console.error(err)
+        }
+    }
 
     return (
         <>
@@ -20,7 +36,7 @@ export function AuthByCredentials() {
             />
             <Button
                 text={"Log In"}
-                handleClick={ () => authByCredentials(login, password) }
+                handleClick={ handleLogin }
             />
         </>
     )

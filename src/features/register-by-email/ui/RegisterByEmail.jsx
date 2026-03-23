@@ -2,6 +2,8 @@ import { validatePassword, checkPasswordsMatch } from "@/features/validate-passw
 import { Input, Button } from "@/shared/ui";
 import { useState } from "react";
 import { registerByEmail } from "../model/register-by-email";
+import { useDispatch } from "react-redux";
+import { Navigate, useNavigate } from "react-router";
 
 export function RegisterByEmail() {
     const [email, setEmail] = useState("")
@@ -9,11 +11,18 @@ export function RegisterByEmail() {
     const [password, setPassword] = useState("")
     const [passwordRepeating, setPasswordRepeating] = useState("")
 
+    const dispatch = useDispatch()
+    const navigate = useNavigate()
+
     const handleClick = async () => {
         try {
             if (!validatePassword(password)) throw new Error("The password should be 8 character at least")
             if (!checkPasswordsMatch(password, passwordRepeating)) throw new Error("Passwords don't match")
-            await registerByEmail(email, login, password)
+            
+            const result = await dispatch(registerByEmail({email: email, name: login, password: password})).unwrap()
+            return (
+                navigate("/account", {replace: true})
+            )
         } catch (err) {
             console.error(err)
         }

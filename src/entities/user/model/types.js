@@ -1,10 +1,9 @@
-export const user = (data = {}) => {
+export const userType = (data = {}) => {
     const res = {}
     
     if (data.email != undefined) res.email = data.email
     if (data.name != undefined) res.name = data.name
-    if (data.password != undefined) res.password = data.password
-    if (data.role != undefined) res.role = data.role
+    if (data.token != undefined) res.token = data.token
     
     return res
 }
