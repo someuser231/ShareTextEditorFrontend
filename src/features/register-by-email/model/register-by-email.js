@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit"
-import { fetchToken } from "../api/fetch-token"
+import { fetchAuthData } from "../api/fetch-auth-data"
 import { setUser, userType } from "@/entities/user"
 
 export const registerByEmail = createAsyncThunk(
@@ -7,12 +7,12 @@ export const registerByEmail = createAsyncThunk(
     async ({email, name, password}, thunkApi) => {
         const {dispatch, rejectWithValue} = thunkApi
         try {
-            const token = await fetchToken(email, name, password)
+            const response = await fetchAuthData(email, name, password)
 
             const user = userType({
-                email: email,
-                name: name,
-                token: token
+                email: response.email,
+                name: response.name,
+                token: response.token
             })
 
             dispatch(setUser(user))
@@ -20,7 +20,5 @@ export const registerByEmail = createAsyncThunk(
         } catch (err) {
             return rejectWithValue(err.message)
         }
-        
-
     }
 )

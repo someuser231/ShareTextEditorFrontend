@@ -1,0 +1,23 @@
+.markdown-menubar {
+    display: flex;
+    position: fixed;
+    box-sizing: border-box;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 10px;
+    background-color: var(--menubar-light);
+}
+
+.markdown-menubar-left > * {
+    margin-right: 15px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .markdown-menubar {
+        background-color: var(--menubar-dark);
+    }
+}

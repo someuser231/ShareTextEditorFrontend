@@ -1,4 +1,4 @@
-export const fetchToken = async (email, name, password) => {
+export const fetchAuthData = async (email, name, password) => {
     try {
         const response = await fetch(import.meta.env.VITE_API_URL + "/register", {
             method: "POST",

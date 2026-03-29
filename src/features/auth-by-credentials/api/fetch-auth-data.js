@@ -1,6 +1,6 @@
-export const fetchToken = async (name, password) => {
+export const fetchAuthData = async (name, password) => {
     try {
-        const response = await fetch("http://localhost:8080" + "/login", {
+        const response = await fetch(import.meta.env.VITE_API_URL + "/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -13,9 +13,9 @@ export const fetchToken = async (name, password) => {
             throw new Error(respTxt)
         }
         
-        return response.text()
+        return response.json()
     } catch (err) {
-        throw new Error(err)
+        throw err
     }
     
 }

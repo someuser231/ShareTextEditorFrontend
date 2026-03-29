@@ -1,0 +1,46 @@
+.codemirror-wrap {
+    flex: 1;
+    margin: 0 10%;
+    margin-top: var(--menubar-height);
+}
+
+.cm-editor {
+    background-color: var(--background-light);
+    box-shadow: 0 0 15px var(--shadow-dark);
+    /* clip-path: inset(0% -100% -100% -100%); */
+    height: 100%;
+    outline: none !important;
+}
+
+.cm-content {
+    color: var(--text-dark);
+    line-height: 2;
+}
+
+.cm-cursor {
+    border-left-color: var(--cursor-dark) !important;
+    border-left-width: 2px !important;
+}
+
+.cm-activeLine {
+    background-color: var(--active-line-dark) !important;
+}
+
+.cm-selectionBackground {
+    background-color: rgba(255, 0, 0, 0.5) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .cm-editor {
+        background-color: var(--background-dark);
+    }
+    .cm-content {
+        color: var(--text-light);
+    }
+    .cm-cursor {
+        border-left-color: var(--cursor-light) !important;
+    }
+    .cm-activeLine {
+        background-color: var(--active-line-light) !important;
+    }
+}

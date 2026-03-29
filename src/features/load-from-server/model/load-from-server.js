@@ -1,25 +1,34 @@
-import { checkAuthTokent } from "@/shared/lib"
+import { createAsyncThunk } from "@reduxjs/toolkit"
+import { fetchDocument } from "../api/fetch-document"
+import { getUserToken } from "@/entities/user"
+import { documentType, setDocument } from "@/entities/document"
 
-export const loadFromServer = async (docName) => {
-    const token = checkAuthTokent()
+export const loadFromServer = createAsyncThunk(
+    "loadFromServer",
+    async ({docName}, thunkApi) => {
+        const { dispatch, rejectWithValue, getState } = thunkApi
+        try {
+            const state = getState()
+            const token = getUserToken(state)
+            if (!token) {
+                throw new Error("Token is empty")
+            }
 
-    try {
-        const response = await fetch(import.meta.env.VITE_API_URL + "/load", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${token}`
-            },
-            body: JSON.stringify({document_name: docName})
-        })
-        const data = await response.json()
+            const response = await fetchDocument(token, docName)
 
-        const binaryData = atob(data.document_body)
-        const bytes = Uint8Array.from(binaryData, (value)=>value.charCodeAt(0))
-        const decBody = new TextDecoder().decode(bytes)
-        return decBody
+            const binaryData = atob(response.document_body)
+            const bytes = Uint8Array.from(binaryData, (value)=>value.charCodeAt(0))
+            const decBody = new TextDecoder().decode(bytes)
+            
+            const document = documentType({
+                name: docName,
+                type: "text/markdown",
+                body: decBody,
+            })
+            dispatch(setDocument(document))
+        }
+        catch (err) {
+            return rejectWithValue(err.message)
+        }
     }
-    catch (err) {
-        throw new Error(err)
-    }
-}
+)
