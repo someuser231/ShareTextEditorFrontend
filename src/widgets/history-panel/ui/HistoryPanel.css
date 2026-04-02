@@ -1,0 +1,11 @@
+.history-panel {
+    height: 100%;
+    overflow-y: scroll;
+    background-color: var(--background-light);
+}
+
+@media (prefers-color-scheme: dark) {
+    .history-panel {
+        background-color: var(--background-dark);
+    }
+}

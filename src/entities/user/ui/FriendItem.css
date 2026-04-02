@@ -1,0 +1,16 @@
+.friend-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--background-light);
+}
+
+.friend-item > p {
+    cursor: default;
+}
+
+@media (prefers-color-scheme: dark) {
+    .friend-item {
+        background-color: var(--background-dark);
+    }
+}

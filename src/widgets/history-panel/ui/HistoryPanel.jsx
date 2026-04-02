@@ -1,0 +1,86 @@
+import { DocumentPatchItem } from "@/entities/document-patch"
+import "./HistoryPanel.css"
+
+export function HistoryPanel() {
+    
+    return (
+        <div className="history-panel">
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+            <DocumentPatchItem/>
+        </div>
+    )
+}

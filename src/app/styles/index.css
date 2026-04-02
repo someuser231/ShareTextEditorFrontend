@@ -9,6 +9,15 @@
 
     font-family: 'VictorMono-Regular', sans-serif;
     font-size: 16px;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-black) rgba(0, 0, 0, 0);
+}
+
+::-webkit-scrollbar-button {
+    width: 0;
+    height: 0;
+    display: none;
 }
 
 :root {
@@ -36,8 +45,8 @@
     --menubar-light: rgb(255, 255, 255);
     --menubar-dark: rgb(0, 0, 0);
 
-    --menubar-height: 0px;
-
+    --scrollbar-light: rgb(255, 255, 255);
+    --scrollbar-dark: rgb(0, 0, 0);
 
     height: 100%;
 }
@@ -60,6 +69,7 @@ h1 {
 
 button {
     padding: 3px 3px;
+    cursor: pointer;
 }
 
 input {
@@ -75,6 +85,9 @@ hr {
 }
 
 @media (prefers-color-scheme: dark) {
+    * {
+        scrollbar-color: var(--scrollbar-light) rgba(0, 0, 0, 0);
+    }
     #root {
         background: var(--background-gradient-dark);
     }

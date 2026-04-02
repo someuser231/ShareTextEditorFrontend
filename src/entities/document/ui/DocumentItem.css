@@ -1,0 +1,17 @@
+.document-item {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--background-light);
+}
+
+.document-item > p {
+    cursor: default;
+}
+
+@media (prefers-color-scheme: dark) {
+    .document-item {
+        background-color: var(--background-dark);
+    }
+}

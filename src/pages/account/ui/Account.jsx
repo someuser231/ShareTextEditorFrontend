@@ -1,7 +1,10 @@
 import "./Account.css"
 import { useSelector } from "react-redux"
 import { Navigate } from "react-router"
-import { getUserEmail, getUserName, getUserToken } from "@/entities/user"
+import { getUserToken } from "@/entities/user"
+import { AccountMainInfo } from "@/widgets/account-main-info"
+import { AccountFriendsList } from "@/widgets/account-friends-list"
+import { AccountDocumentsList } from "@/widgets/account-documents-list"
 
 export function Account() {
     try {
@@ -15,12 +18,16 @@ export function Account() {
     }
 
     return (
-        <div id="root-account">
-            <div id="account-data">
-                <h1>{useSelector(getUserName)}</h1>
-                <p>{useSelector(getUserEmail)}</p>
+        <div className="root-account">
+            <div className="account-sidebar">
+                <AccountMainInfo/>
+                <hr/>
+                <div className="account-friends">
+                    <AccountFriendsList/>
+                </div>
             </div>
-            <div id="files">
+            <div className="account-docs">
+                <AccountDocumentsList/>
             </div>
         </div>
     )

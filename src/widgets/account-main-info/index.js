@@ -1,0 +1,1 @@
+export { AccountMainInfo } from "./ui/AccountMainInfo"

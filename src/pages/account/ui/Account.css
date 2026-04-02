@@ -1,17 +1,29 @@
-#root-account {
-    width: 100%;
-    height: 100%;
-    padding: 2em 2em;
+.root-account {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    padding: 1em 1em;
     box-sizing: border-box;
 }
 
-#account-data {
+.account-sidebar {
     display: flex;
     flex-direction: column;
-    width: fit-content;
-    height: 100%;
+    flex-grow: .1;
 }
 
-#account-data > h1, p {
-    display: inline-block;
+.account-sidebar > hr {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.account-friends {
+    min-height: 0;
+}
+
+.account-docs {
+    flex-grow: 1;
 }

@@ -8,26 +8,10 @@ import { useDispatch } from "react-redux"
 import { saveToServer } from "@/features/save-to-server"
 import { documentType, setDocument } from "@/entities/document"
 
-export function MarkdownMenubar({ editorTextRef }) {
+export function MarkdownMenubar({ editorTextRef, handleHistory }) {
     const menubarRef = useRef("")
     const navigate = useNavigate()
     const dispatch = useDispatch()
-
-    useEffect(() => {
-        const menubarH = menubarRef.current
-        if (menubarH == null) return
-
-        const observer = new ResizeObserver((els) => {
-            for (let i of els) {
-            const height = i.target.offsetHeight
-
-            document.documentElement.style.setProperty('--menubar-height', `${height}px`)
-            }
-        })
-
-        observer.observe(menubarH)
-        return () => observer.disconnect()
-    }, [])
 
     const setDoc = () => {
         const document = documentType({
@@ -76,6 +60,10 @@ export function MarkdownMenubar({ editorTextRef }) {
                 <Button
                     text={"Account"}
                     handleClick={ () => navigate("/account")}
+                />
+                <Button
+                    text={"History"}
+                    handleClick={ handleHistory }
                 />
             </div>
         </div>

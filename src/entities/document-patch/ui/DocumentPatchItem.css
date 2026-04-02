@@ -1,0 +1,7 @@
+.document-patch-item {
+    display: flex;
+}
+
+.document-patch-item > p {
+    margin-right: 5px;
+}
