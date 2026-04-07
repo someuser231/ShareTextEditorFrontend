@@ -5,8 +5,9 @@ export const documentType = (data = {}) => {
     if (data.type != undefined) res.type = data.type
     if (data.body != undefined) res.body = data.body
     if (data.patches != undefined) res.patches = data.patches
-
-    res.date = (new Date()).toString()
+    if (data.creationTime != undefined) res.creationTime = data.creationTime
+    
+    res.accessDate = (new Date()).toString()
 
     return res
 }
@@ -14,6 +15,7 @@ export const documentType = (data = {}) => {
 export const documentPatchType = (data = {}) => {
     const res = {}
 
+    if (data.id != undefined) res.id = data.id
     if (data.name != undefined) res.name = data.name
     if (data.creatorName != undefined) res.creatorName = data.creatorName
     if (data.creationTime != undefined) res.creationTime = data.creationTime

@@ -1,4 +1,4 @@
-export const fetchDocument = async (token, docName) => {
+export const fetchDocument = async (token, docName, reqPatchId) => {
     try {
         const response = await fetch(import.meta.env.VITE_API_URL + "/load", {
             method: "POST",
@@ -6,7 +6,7 @@ export const fetchDocument = async (token, docName) => {
                 "Content-Type": "application/json",
                 "Authorization": `Bearer ${token}`
             },
-            body: JSON.stringify({document_name: docName})
+            body: JSON.stringify({document_name: docName, required_patch_id: reqPatchId})
         })
         if (!response.ok) {
             const respTxt = await response.text()

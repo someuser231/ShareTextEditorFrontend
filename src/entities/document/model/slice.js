@@ -5,7 +5,8 @@ const initialState = documentType({
     name: "",
     type: "",
     body: "",
-    patches: []
+    patches: [],
+    creationTime: "",
 })
 
 const documentSlice = createSlice({

@@ -8,14 +8,14 @@ import ReactCodeMirror from "@uiw/react-codemirror"
 import { editorHighlight } from "../config/editor-highlight"
 import { hideMarkdownMarkers } from "../lib/hide-markdown-markers"
 import { useSelector } from "react-redux"
-import { getDocumentBody, getDocumentDate } from "@/entities/document"
+import { getDocumentAccessDate, getDocumentBody } from "@/entities/document"
 
 export function MarkdownCodeMirror({ editorTextRef }) {
     editorTextRef.current = useSelector(getDocumentBody)
     
     return (
         <ReactCodeMirror
-            key={useSelector(getDocumentDate)}
+            key={useSelector(getDocumentAccessDate)}
             value={editorTextRef.current}
             basicSetup={false}
             className="codemirror-wrap"
