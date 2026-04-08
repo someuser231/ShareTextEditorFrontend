@@ -1,0 +1,1 @@
+export { createDocument } from "./model/create-document"

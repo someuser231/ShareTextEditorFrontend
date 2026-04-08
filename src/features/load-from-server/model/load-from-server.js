@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit"
 import { fetchDocument } from "../api/fetch-document"
 import { getUserToken } from "@/entities/user"
-import { buildDocument, setDocument } from "@/entities/document"
+import { buildDocument, DOCUMENT_TYPES, setDocument } from "@/entities/document"
 
 export const loadFromServer = createAsyncThunk(
     "loadFromServer",
@@ -20,7 +20,7 @@ export const loadFromServer = createAsyncThunk(
             const bytes = Uint8Array.from(binaryData, (value)=>value.charCodeAt(0))
             const decBody = new TextDecoder().decode(bytes)
 
-            const document = buildDocument(response.document_name, "text/markdown", decBody, response.document_patches, response.creation_time)
+            const document = buildDocument(response.document_name, DOCUMENT_TYPES.MARKDOWN.TYPE, decBody, response.document_patches, response.creation_time)
 
             dispatch(setDocument(document))
         }

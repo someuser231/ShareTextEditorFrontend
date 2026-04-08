@@ -6,7 +6,7 @@ import { saveToDevice } from "@/features/save-to-device"
 import { loadFromServer } from "@/features/load-from-server"
 import { useDispatch } from "react-redux"
 import { saveToServer } from "@/features/save-to-server"
-import { documentType, setDocument } from "@/entities/document"
+import { DOCUMENT_TYPES, documentType, setDocument } from "@/entities/document"
 
 export function MarkdownMenubar({ editorTextRef, handleHistory }) {
     const menubarRef = useRef("")
@@ -15,8 +15,6 @@ export function MarkdownMenubar({ editorTextRef, handleHistory }) {
 
     const setDoc = () => {
         const document = documentType({
-            name: "testname.md",
-            type: "text/markdown",
             body: editorTextRef.current
         })
         dispatch(setDocument(document))

@@ -17,7 +17,7 @@ export const saveToServer = createAsyncThunk(
             }
 
             const document = getDocumentState(state)
-
+            console.log(document.name)
             const blob = new Blob([document.body], { type: document.type })
             const reader = new FileReader()
             reader.readAsDataURL(blob)

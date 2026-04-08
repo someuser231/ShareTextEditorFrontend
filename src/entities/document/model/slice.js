@@ -16,8 +16,14 @@ const documentSlice = createSlice({
         setDocument(state, action) {
             Object.assign(state, action.payload)
         },
+        resetDocument(state, action) {
+            return {
+                ...initialState,
+                ...action.payload
+            }
+        }
     }
 })
 
 export const documentReducer = documentSlice.reducer
-export const { setDocument } = documentSlice.actions
+export const { setDocument, resetDocument } = documentSlice.actions

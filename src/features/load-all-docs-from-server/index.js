@@ -1,0 +1,1 @@
+export { loadAllDocsFromServer } from "./model/load-all-docs-from-server"
