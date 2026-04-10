@@ -1,6 +1,7 @@
 export const documentType = (data = {}) => {
     const res = {}
 
+    if (data.id != undefined) res.id = data.id
     if (data.name != undefined) res.name = data.name
     if (data.type != undefined) res.type = data.type
     if (data.body != undefined) res.body = data.body

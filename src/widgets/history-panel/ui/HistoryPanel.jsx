@@ -1,16 +1,18 @@
 import { useDispatch, useSelector } from "react-redux"
 import "./HistoryPanel.css"
-import { DocumentPatchItem, getDocumentPatches } from "@/entities/document"
+import { DocumentPatchItem, getDocumentPatches, getDocumentState } from "@/entities/document"
 import { formatDate } from "../lib/date-formater"
 import { loadFromServer } from "@/features/load-from-server"
+import { getUserToken } from "@/entities/user"
 
 export function HistoryPanel() {
     const dispatch = useDispatch()
-
+    const token = useSelector(getUserToken)
+    const doc = useSelector(getDocumentState)
     const patches = useSelector(getDocumentPatches)
 
     const handleLoadPatch = (id) => {
-        dispatch(loadFromServer({ docName: "testname.md",  reqPatchId: id}))
+        dispatch(loadFromServer({ token: token, docName: doc.name,  reqPatchId: id}))
     }
 
     return (

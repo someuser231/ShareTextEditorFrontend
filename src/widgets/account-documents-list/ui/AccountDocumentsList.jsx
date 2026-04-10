@@ -8,6 +8,7 @@ import { useEffect, useState } from "react"
 import { useNavigate } from "react-router"
 import { loadFromServer } from "@/features/load-from-server"
 import { createDocument } from "@/features/create-document"
+import { deleteFromServer } from "@/features/delete-from-server"
 
 export function AccountDocumentsList() {
     const navigate = useNavigate()
@@ -17,11 +18,12 @@ export function AccountDocumentsList() {
     const [docs, setDocs] = useState([])
 
     const handleLoadDocs = async () => {
-        setDocs(await loadAllDocsFromServer(token))
+        const response = await loadAllDocsFromServer(token)
+        setDocs(response != null ? response : [])
     }
 
     const handleOpenDoc = (docName) => {
-        dispatch(loadFromServer({ docName: docName }))
+        dispatch(loadFromServer({ token: token, docName: docName }))
         navigate("/editor")
     }
 
@@ -29,6 +31,10 @@ export function AccountDocumentsList() {
         const docName = prompt("Input a name for the new document:")
         dispatch(createDocument({ docName: docName, docType: DOCUMENT_TYPES.MARKDOWN.TYPE }))
         navigate("/editor")
+    }
+
+    const handleDeleteDoc = (docId) => {
+        deleteFromServer(token, docId)
     }
 
     useEffect(()=>{
@@ -49,7 +55,7 @@ export function AccountDocumentsList() {
                             key={doc.document_name}
                             name={doc.document_name}
                             handleClick={ () => handleOpenDoc(doc.document_name) }
-                            handleDelete={ () => alert("delete") }
+                            handleDelete={ () => handleDeleteDoc(doc.document_id) }
                         />
                     ))
                 }

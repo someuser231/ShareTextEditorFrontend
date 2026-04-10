@@ -8,8 +8,6 @@ export const loadAllDocsFromServer = async (token) => {
 
         const response = await fetchDocuments(token)
 
-        console.log(response)
-
         return response
     } catch (err) {
         return err

@@ -1,0 +1,1 @@
+export { decodeFromBase64 } from "./decode-from-base64/decode-from-base64"

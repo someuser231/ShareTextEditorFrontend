@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 import { documentType } from "./types";
 
 const initialState = documentType({
+    id: 0,
     name: "",
     type: "",
     body: "",

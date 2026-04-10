@@ -8,13 +8,13 @@ export const fetchDocument = async (token, docName, reqPatchId) => {
             },
             body: JSON.stringify({document_name: docName, required_patch_id: reqPatchId})
         })
+
         if (!response.ok) {
             const respTxt = await response.text()
             throw new Error(respTxt)
         }
 
         return response.json()
-
     } catch (err) {
         throw err
     }

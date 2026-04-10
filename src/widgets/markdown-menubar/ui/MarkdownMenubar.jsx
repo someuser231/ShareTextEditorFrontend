@@ -4,34 +4,40 @@ import { Button } from "@/shared/ui"
 import { useNavigate } from "react-router"
 import { saveToDevice } from "@/features/save-to-device"
 import { loadFromServer } from "@/features/load-from-server"
-import { useDispatch } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
 import { saveToServer } from "@/features/save-to-server"
-import { DOCUMENT_TYPES, documentType, setDocument } from "@/entities/document"
+import { buildDocument, DOCUMENT_TYPES, documentType, getDocumentState, setDocument } from "@/entities/document"
+import { getUserToken } from "@/entities/user"
 
 export function MarkdownMenubar({ editorTextRef, handleHistory }) {
     const menubarRef = useRef("")
     const navigate = useNavigate()
     const dispatch = useDispatch()
+    const doc = useSelector(getDocumentState)
+    const token = useSelector(getUserToken)
 
     const setDoc = () => {
-        const document = documentType({
-            body: editorTextRef.current
+        const newDoc = buildDocument({
+            inpName: doc.name,
+            inpType: doc.type,
+            inpBody: editorTextRef.current
         })
-        dispatch(setDocument(document))
-        return document
+        dispatch(setDocument(newDoc))
+        return newDoc
     }
 
     const handleSaveToDevice = () =>{
-        saveToDevice(setDoc())
+        const newDoc = setDoc()
+        saveToDevice(newDoc)
     }
 
     const handleSaveToServer = () => {
-        setDoc()
-        dispatch(saveToServer())
+        const newDoc = setDoc()
+        dispatch(saveToServer({ token: token, doc: newDoc }))
     }
 
     const handleLoadFromServer = () => {
-        dispatch(loadFromServer({docName: "testname.md"}))
+        dispatch(loadFromServer({ token: token, docName: doc.name }))
     }
 
     return (

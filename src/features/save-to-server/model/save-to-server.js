@@ -1,24 +1,15 @@
-import { getUserToken } from "@/entities/user"
 import { createAsyncThunk } from "@reduxjs/toolkit"
 import { fetchDocument } from "../api/fetch-document"
-import { getDocumentState } from "@/entities/document"
 
 export const saveToServer = createAsyncThunk(
     "saveToServer",
-    async (_, thunkApi) => {
-        const { getState } = thunkApi
-
+    async ({ token, doc }, thunkApi) => {
         try {
-            const state = getState()
-
-            const token = getUserToken(state)
             if (!token) {
                 throw new Error("Token is empty")
             }
 
-            const document = getDocumentState(state)
-            console.log(document.name)
-            const blob = new Blob([document.body], { type: document.type })
+            const blob = new Blob([doc.body], { type: doc.type })
             const reader = new FileReader()
             reader.readAsDataURL(blob)
 
@@ -27,7 +18,7 @@ export const saveToServer = createAsyncThunk(
                     reader.onloadend = async () => {
                         const base64 = reader.result.split(",")[1]
                         
-                        const response = await fetchDocument(token, document.name, base64)
+                        const response = await fetchDocument(token, doc.name, base64)
                         resolve(response)
                     }
                 }
@@ -35,11 +26,8 @@ export const saveToServer = createAsyncThunk(
                     reject(err)
                 }
             })
-            
         } catch (err) {
             throw err
         }
-
-        
     }
 )
