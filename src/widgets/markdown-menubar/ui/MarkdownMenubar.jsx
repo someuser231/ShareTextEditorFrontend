@@ -1,12 +1,12 @@
 import "./MarkdownMenubar.css"
-import { useRef, useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { Button } from "@/shared/ui"
-import { useNavigate } from "react-router"
+import { useNavigate, useSearchParams } from "react-router"
 import { saveToDevice } from "@/features/save-to-device"
 import { loadFromServer } from "@/features/load-from-server"
 import { useDispatch, useSelector } from "react-redux"
 import { saveToServer } from "@/features/save-to-server"
-import { buildDocument, DOCUMENT_TYPES, documentType, getDocumentState, setDocument } from "@/entities/document"
+import { buildDocument, getDocumentState, setDocument } from "@/entities/document"
 import { getUserToken } from "@/entities/user"
 
 export function MarkdownMenubar({ editorTextRef, handleHistory }) {
@@ -15,6 +15,16 @@ export function MarkdownMenubar({ editorTextRef, handleHistory }) {
     const dispatch = useDispatch()
     const doc = useSelector(getDocumentState)
     const token = useSelector(getUserToken)
+
+    const [searchParams] = useSearchParams();
+    
+    useEffect(()=>{
+        const docId = searchParams.get("doc")
+        console.log(docId)
+        if (docId != null) {
+            dispatch(loadFromServer({ token: token, docId: parseInt(docId) }))
+        }
+    }, [])
 
     const setDoc = () => {
         const newDoc = buildDocument({
@@ -47,6 +57,8 @@ export function MarkdownMenubar({ editorTextRef, handleHistory }) {
                     text={"Save to the device"}
                     handleClick={ handleSaveToDevice }
                 />
+                <input type="file">
+                </input>
                 <Button
                     text={"Load from the device"}
                     handleClick={ () => alert("Load from the device") }

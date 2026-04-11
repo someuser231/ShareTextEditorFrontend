@@ -5,14 +5,14 @@ import { decodeFromBase64 } from "@/shared/lib"
 
 export const loadFromServer = createAsyncThunk(
     "loadFromServer",
-    async ({ token, docName, reqPatchId }, thunkApi) => {
+    async ({ token, docId, docName, reqPatchId }, thunkApi) => {
         const { dispatch, rejectWithValue } = thunkApi
         try {
             if (!token) {
                 throw new Error("Token is empty")
             }
 
-            const response = await fetchDocument(token, docName, reqPatchId)
+            const response = await fetchDocument(token, docId, docName, reqPatchId)
             const decBody = decodeFromBase64(response.document_body)
             const document = buildDocument({
                 inpId: response.document_id,
