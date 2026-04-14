@@ -1,12 +1,8 @@
-import { fetchDocuments } from "../api/fetch-documents";
+import { fetchWithToken } from "@/shared/lib";
 
 export const loadAllDocsFromServer = async (token) => {
     try {
-        if (!token) {
-            throw new Error("Token is empty")
-        }
-
-        const response = await fetchDocuments(token)
+        const response = await fetchWithToken(token, "/getdocs", "GET")
 
         return response
     } catch (err) {

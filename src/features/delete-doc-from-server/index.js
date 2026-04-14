@@ -1,0 +1,1 @@
+export { deleteFromServer } from "./model/delete-doc-from-server"

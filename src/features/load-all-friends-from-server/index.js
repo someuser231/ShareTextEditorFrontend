@@ -1,0 +1,1 @@
+export { loadAllFriendsFromServer } from "./model/load-all-friends-from-server"

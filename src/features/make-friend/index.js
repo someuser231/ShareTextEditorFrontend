@@ -1,0 +1,1 @@
+export { makeFriend } from "./model/make-friend"

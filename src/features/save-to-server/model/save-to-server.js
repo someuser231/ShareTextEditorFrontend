@@ -1,14 +1,10 @@
 import { createAsyncThunk } from "@reduxjs/toolkit"
-import { fetchDocument } from "../api/fetch-document"
+import { fetchWithToken } from "@/shared/lib"
 
 export const saveToServer = createAsyncThunk(
     "saveToServer",
     async ({ token, doc }, thunkApi) => {
         try {
-            if (!token) {
-                throw new Error("Token is empty")
-            }
-
             const blob = new Blob([doc.body], { type: doc.type })
             const reader = new FileReader()
             reader.readAsDataURL(blob)
@@ -18,7 +14,10 @@ export const saveToServer = createAsyncThunk(
                     reader.onloadend = async () => {
                         const base64 = reader.result.split(",")[1]
                         
-                        const response = await fetchDocument(token, doc.name, base64)
+                        const response = await fetchWithToken(
+                            token, "/save", "POST",
+                            JSON.stringify({name: doc.name, body: base64})
+                        )
                         resolve(response)
                     }
                 }

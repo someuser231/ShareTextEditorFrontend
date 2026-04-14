@@ -1,1 +1,0 @@
-export { deleteFromServer } from "./model/delete-from-server"

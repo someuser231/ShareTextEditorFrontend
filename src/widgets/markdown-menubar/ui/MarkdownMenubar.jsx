@@ -20,7 +20,6 @@ export function MarkdownMenubar({ editorTextRef, handleHistory }) {
     
     useEffect(()=>{
         const docId = searchParams.get("doc")
-        console.log(docId)
         if (docId != null) {
             dispatch(loadFromServer({ token: token, docId: parseInt(docId) }))
         }

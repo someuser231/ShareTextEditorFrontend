@@ -1,7 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit"
-import { fetchDocument } from "../api/fetch-document"
 import { buildDocument, DOCUMENT_TYPES, setDocument } from "@/entities/document"
-import { decodeFromBase64 } from "@/shared/lib"
+import { decodeFromBase64, fetchWithToken } from "@/shared/lib"
 
 export const loadFromServer = createAsyncThunk(
     "loadFromServer",
@@ -12,14 +11,17 @@ export const loadFromServer = createAsyncThunk(
                 throw new Error("Token is empty")
             }
 
-            const response = await fetchDocument(token, docId, docName, reqPatchId)
-            const decBody = decodeFromBase64(response.document_body)
+            const response = await fetchWithToken(
+                token, "/load", "POST",
+                JSON.stringify({id: docId, name: docName, required_patch_id: reqPatchId})
+            )
+            const decBody = decodeFromBase64(response.body)
             const document = buildDocument({
-                inpId: response.document_id,
-                inpName: response.document_name,
+                inpId: response.id,
+                inpName: response.name,
                 inpType: DOCUMENT_TYPES.MARKDOWN.TYPE,
                 inpBody: decBody,
-                inpPatches: response.document_patches,
+                inpPatches: response.patches,
                 inpCreationTime: response.creation_time
             })
 

@@ -8,7 +8,7 @@ import { useEffect, useState } from "react"
 import { useNavigate } from "react-router"
 import { loadFromServer } from "@/features/load-from-server"
 import { createDocument } from "@/features/create-document"
-import { deleteFromServer } from "@/features/delete-from-server"
+import { deleteFromServer } from "@/features/delete-doc-from-server"
 
 export function AccountDocumentsList() {
     const navigate = useNavigate()
@@ -33,8 +33,9 @@ export function AccountDocumentsList() {
         navigate("/editor")
     }
 
-    const handleDeleteDoc = (docId) => {
-        deleteFromServer(token, docId)
+    const handleDeleteDoc = async (docId) => {
+        await deleteFromServer(token, docId)
+        handleLoadDocs()
     }
 
     useEffect(()=>{
@@ -52,10 +53,10 @@ export function AccountDocumentsList() {
                 {
                     docs.map( (doc) => (
                         <DocumentItem
-                            key={doc.document_name}
-                            name={doc.document_name}
-                            handleClick={ () => handleOpenDoc(doc.document_name) }
-                            handleDelete={ () => handleDeleteDoc(doc.document_id) }
+                            key={doc.name}
+                            name={doc.name}
+                            handleClick={ () => handleOpenDoc(doc.name) }
+                            handleDelete={ () => handleDeleteDoc(doc.id) }
                         />
                     ))
                 }

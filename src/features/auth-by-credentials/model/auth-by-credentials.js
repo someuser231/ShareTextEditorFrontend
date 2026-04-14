@@ -1,5 +1,5 @@
-import { fetchAuthData } from "../api/fetch-auth-data"
 import { setUser, userType } from "@/entities/user"
+import { fetchWithoutToken } from "@/shared/lib"
 import { createAsyncThunk } from "@reduxjs/toolkit"
 
 export const authByCredentials = createAsyncThunk(
@@ -7,8 +7,10 @@ export const authByCredentials = createAsyncThunk(
     async ({name, password}, thunkApi) => {
         const { dispatch, rejectWithValue } = thunkApi
         try {
-            const response = await fetchAuthData(name, password)
-
+            const response = await fetchWithoutToken(
+                "/login", "POST",
+                JSON.stringify({name: name, password: password})
+            )
             const user = userType({
                 email: response.email,
                 name: response.name,

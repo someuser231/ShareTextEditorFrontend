@@ -1,0 +1,1 @@
+export { deleteFriendFromServer } from "./model/delete-friend-from-server"
