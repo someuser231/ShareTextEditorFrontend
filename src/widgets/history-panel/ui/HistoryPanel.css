@@ -1,7 +1,6 @@
 .history-panel {
     height: 100%;
-    overflow-y: auto;
-    background-color: var(--background-light);
+    overflow-y: auto; 
 }
 
 @media (prefers-color-scheme: dark) {

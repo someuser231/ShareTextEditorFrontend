@@ -6,9 +6,13 @@ export function DocumentPatchItem({ name, author, date, handleClick }) {
             className="document-patch-item"
             onClick={ handleClick }
         >
-            <p>{name}</p>
-            <p>{author}</p>
-            <p>{date}</p>
+            <div className="author-and-date-block">
+                <p className="author">{author}</p>
+                <p className="date">{date}</p>
+            </div>
+            <div className="name-block">
+                <p className="name">{name}</p>
+            </div>
         </div>
     )
 }

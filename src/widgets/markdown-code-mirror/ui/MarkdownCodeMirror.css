@@ -3,8 +3,7 @@
 }
 
 .cm-editor {
-    background-color: var(--background-light);
-    box-shadow: 0 0 15px var(--shadow-dark);
+    background-color: var(--canvas-light);
     height: 100%;
     outline: none !important;
 }
@@ -20,7 +19,7 @@
 }
 
 .cm-activeLine {
-    background-color: var(--active-line-dark) !important;
+    background-color: transparent !important;
 }
 
 .cm-selectionBackground {

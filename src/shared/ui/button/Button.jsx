@@ -1,7 +1,9 @@
-export function Button({ text, handleClick }) {
+import "./Button.css"
+
+export function Button({ text, icon, handleClick }) {
     return (
-        <button
+        <button className="button"
             onClick={ handleClick }
-        >{text}</button>
+        >{icon}{text}</button>
     )
 }

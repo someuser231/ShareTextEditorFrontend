@@ -19,3 +19,18 @@
 .docs-list > * {
     margin-bottom: 10px;
 }
+
+.button-padding {
+    display: block;
+    width: 100px;
+    height: 10px;
+}
+
+.documents-add-button-container {
+    display: flex;
+    padding-top: 30px;
+}
+
+.popup-document {
+    padding: 10px;
+}

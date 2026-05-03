@@ -1,7 +1,6 @@
 import "./RegisterForm.css"
 import { SeparatorOr } from "@/shared/ui"
 import { RegisterByEmail } from "@/features/register-by-email"
-import { AuthWithGoogle } from "@/features/auth-with-google"
 
 export function RegisterForm() {
     return (
@@ -12,7 +11,6 @@ export function RegisterForm() {
             </div>
             <RegisterByEmail/>
             <SeparatorOr/>
-            <AuthWithGoogle/>
         </div>
     )
 }

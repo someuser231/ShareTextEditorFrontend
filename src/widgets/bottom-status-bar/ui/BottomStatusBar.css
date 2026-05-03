@@ -1,0 +1,5 @@
+.bottom-status-bar {
+    background-color: var(--menubar-light);
+    z-index: 10;
+    border-top: 1px solid var(--separator-dark)
+}

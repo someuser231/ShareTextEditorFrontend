@@ -1,0 +1,23 @@
+.account-main-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px 50px;
+}
+
+.user-name {
+    font-weight: bold;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.buttons-container {
+    margin-top: 20px;
+    width: 90px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.popup-settings {
+    padding: 10px;
+}

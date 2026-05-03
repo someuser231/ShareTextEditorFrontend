@@ -13,9 +13,12 @@ const userSlice = createSlice({
     reducers: {
         setUser(state, action) {
             Object.assign(state, action.payload)
+        },
+        removeUser() {
+            return initialState
         }
     }
 })
 
 export const userReducer = userSlice.reducer
-export const { setUser } = userSlice.actions
+export const { setUser, removeUser } = userSlice.actions

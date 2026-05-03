@@ -16,3 +16,14 @@
 .friends-list > * {
     margin-bottom: 10px;
 }
+
+.button-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.popup-friend {
+    padding: 10px;
+}

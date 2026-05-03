@@ -1,0 +1,19 @@
+.button {
+    border: none;
+    border-radius: 100px;
+    background: #fcfaeb;
+    cursor: pointer;
+    box-shadow: 0 0 5px var(--shadow-dark);
+    width: fit-content;
+    padding: 10px 30px;
+    color: var(--text-dark);
+    font-weight: bold;
+    transform: scale(1);
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.button:hover {
+    transform: scale(1.1);
+}

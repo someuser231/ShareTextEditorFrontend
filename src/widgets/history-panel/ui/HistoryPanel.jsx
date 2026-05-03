@@ -12,11 +12,16 @@ export function HistoryPanel() {
     const patches = useSelector(getDocumentPatches)
 
     const handleLoadPatch = (id) => {
-        dispatch(loadFromServer({ token: token, docName: doc.name,  reqPatchId: id}))
+        dispatch(loadFromServer({ token: token, docId: doc.id, docName: doc.name,  reqPatchId: id}))
     }
 
     return (
         <div className="history-panel">
+            {
+                patches.length > 0 && (
+                    <hr/>
+                )
+            }
             {
                 patches.map( (patch, key) =>(
                     <DocumentPatchItem

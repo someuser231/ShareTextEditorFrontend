@@ -10,17 +10,48 @@
 
 .editor-place {
     flex-grow: 1;
-    display: flex;
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: center;
     min-height: 0;
 }
 
 .codemirror-editor {
+    grid-column: 2/3;
+    grid-row: 1;
     min-height: 0;
-    flex-grow: 1;
-    padding: 0 10%;
+    width: 900px;
+    justify-self: center;
     box-sizing: border-box;
+    box-shadow: 0 0 15px var(--shadow-dark);
 }
 
-.editor-history {
-    flex-shrink: 0;
+.side-menu {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    max-width: 400px;
+    box-shadow: 0 0 15px var(--shadow-dark);
+    box-sizing: border-box;
+    padding: 20px 0;
+}
+
+.history {
+    overflow-y: auto;
+    grid-column: 1;
+    grid-row: 1;
+    background-color: white;
+    border-radius: 0 20px 20px 0;
+}
+
+.advertisement {
+    grid-column: 3/3;
+    grid-row: 1;
+    background-color: white;
+    border-radius: 20px 0 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: self-end;
+    width: 100%;
 }

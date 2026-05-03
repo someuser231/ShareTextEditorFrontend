@@ -5,14 +5,16 @@
     left: 0;
     right: 0;
     display: flex;
-    padding: 1em 1em;
     box-sizing: border-box;
 }
 
 .account-sidebar {
     display: flex;
     flex-direction: column;
-    flex-grow: .1;
+    background-color: white;
+    padding: 1em 1em;
+    box-shadow: 0 0 15px #00000080;
+    width: 400px;
 }
 
 .account-sidebar > hr {

@@ -4,15 +4,84 @@
     top: 0;
     left: 0;
     width: 100%;
+    min-height: 70px;
     z-index: 100;
-    justify-content: space-between;
     align-items: center;
     padding: 5px 10px;
     background-color: var(--menubar-light);
+    border-bottom: 1px solid var(--separator-dark);
+}
+
+.markdown-menubar > p {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.markdown-menubar-left {
+    flex: 1;
+    display: flex;
+    height: 100%;
+    align-items: end;
 }
 
 .markdown-menubar-left > * {
-    margin-right: 15px;
+    display: flex;
+    height: 100%;
+    align-items: end;
+}
+
+.menubar-icons {
+    margin-right: 200px;
+}
+
+.menubar-icons > * {
+    margin-left: 50px;
+    cursor: pointer;
+}
+
+.menubar-sl > *{
+    margin-right: 50px;
+    cursor: pointer;
+}
+
+.markdown-menubar-right {
+    flex: 1;
+}
+
+.dropdown {
+    position: absolute;
+    background-color: white;
+    padding: 10px;
+    box-shadow: 0 0 10px var(--shadow-dark);
+    /* margin-top: 15px; */
+    border-radius: 10px;
+    display: none;
+    cursor: initial;
+}
+
+.dropdown > label {
+    display: block;
+    cursor: pointer;
+}
+
+.dropdown > label:hover {
+    background-color: #c7c7c7;
+}
+
+.save-block:hover .dropdown.save-panel {
+    display: block;
+}
+
+.load-block:hover .dropdown.load-panel {
+    display: block;
+}
+
+#hidden-file-input {
+    display: none;
+}
+
+.popup-save-to-server {
+    padding: 10px;
 }
 
 @media (prefers-color-scheme: dark) {

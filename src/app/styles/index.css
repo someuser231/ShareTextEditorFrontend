@@ -1,14 +1,14 @@
 @font-face {
-    font-family: 'VictorMono-Regular';
-    src: url('@/shared/assets/fonts/victor-mono/static/VictorMono-Regular.ttf');
+    font-family: 'Inter-Regular';
+    src: url('@/shared/assets/fonts/inter/static/Inter_24pt-Regular.ttf');
 }
 
 *{
     margin: 0;
     padding: 0;
 
-    font-family: 'VictorMono-Regular', sans-serif;
-    font-size: 16px;
+    font-family: 'Inter-Regular', sans-serif;
+    font-size: 20px;
 
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-black) rgba(0, 0, 0, 0);
@@ -21,17 +21,17 @@
 }
 
 :root {
-    --background-light : rgba(226, 226, 226, 1);
+    --background-light: #c9c9c9;
     --background-dark: rgba(43, 43, 43, 1);
 
     --background-gradient-light: linear-gradient(rgb(228, 228, 228), rgb(131, 131, 131));
     --background-gradient-dark: linear-gradient(rgb(65, 65, 65), rgb(31, 31, 31));
 
     --text-light: rgba(255, 255, 255, 1);
-    --text-dark: rgba(0, 0, 0, 1);
+    --text-dark: #757575;
 
     --separator-light: rgba(255, 255, 255, 0.5);
-    --separator-dark: rgba(0, 0, 0, 0.5);
+    --separator-dark: #c9c9c9;
 
     --shadow-light: rgba(255, 255, 255, 0.5);
     --shadow-dark: rgba(0, 0, 0, 0.5);
@@ -47,6 +47,11 @@
 
     --scrollbar-light: rgb(255, 255, 255);
     --scrollbar-dark: rgb(0, 0, 0);
+    
+    --canvas-light: #ffffff;
+    
+    --action-icon-light-red: #f0dad9ff;
+    --action-icon-light-green: #d8ecd7ff;
 
     height: 100%;
 }
@@ -60,16 +65,11 @@ body {
     min-height: 100%;
     justify-content: center;
     align-items: center;
-    background: var(--background-gradient-light);
+    background: var(--background-light);
 }
 
 h1 {
     font-size: 1.2em;
-}
-
-button {
-    padding: 3px 3px;
-    cursor: pointer;
 }
 
 input {
@@ -79,9 +79,57 @@ input {
 hr {
     height: 1px;
     border: none;
-    border-radius: 10px;
+    /* border-radius: 10px; */
     background-color: var(--separator-dark);
-    box-shadow: 0 0 2px var(--shadow-dark);
+    /* box-shadow: 0 0 2px var(--shadow-dark); */
+}
+
+p {
+    color: var(--text-dark);
+}
+
+label {
+    color: var(--text-dark);
+}
+
+.action-icon {
+    overflow: visible;
+    display: block;
+    cursor: pointer;
+    border-radius: 100px;
+    padding: 5px 5px;
+    transform: scale(1);
+    transition: 0.2s;
+    stroke: var(--text-dark);
+    width: 32px;
+    height: 32px;
+}
+
+.action-icon:hover {
+    background-color: #f4f4f4;
+    transform: scale(1.1);
+    box-shadow: 0 0 5px var(--shadow-dark);
+}
+
+.icon-history {
+    fill: var(--text-dark);
+}
+
+.icon-trash:hover {
+    background-color: var(--action-icon-light-red);
+}
+
+.icon-cross:hover {
+    background-color: var(--action-icon-light-red);
+}
+
+.icon-ok:hover {
+    background-color: var(--action-icon-light-green);
+}
+
+.popup-buttons {
+    display: flex;
+    justify-content: space-between;
 }
 
 @media (prefers-color-scheme: dark) {

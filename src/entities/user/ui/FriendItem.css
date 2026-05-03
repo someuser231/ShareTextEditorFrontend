@@ -2,11 +2,19 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: var(--background-light);
+    background-color: white;
+    border-bottom: 1px solid var(--separator-dark);
+    padding: 20px 30px;
 }
 
 .friend-item > p {
     cursor: default;
+}
+
+.accept-buttons-container {
+    width: 100px;
+    display: flex;
+    justify-content: space-between;
 }
 
 @media (prefers-color-scheme: dark) {
