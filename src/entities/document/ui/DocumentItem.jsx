@@ -16,7 +16,7 @@ export function DocumentItem({ name, handleClick, handleDelete, handleChangeAcce
                             className="action-icon"
                             onClick={ (e) => {
                                 e.stopPropagation()
-                                // handleChangeAccess()
+                                handleChangeAccess()
                             } }
                         />
                     ) || (

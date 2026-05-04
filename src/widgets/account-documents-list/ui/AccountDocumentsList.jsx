@@ -10,6 +10,10 @@ import { loadFromServer } from "@/features/load-from-server"
 import { createDocument } from "@/features/create-document"
 import { deleteFromServer } from "@/features/delete-doc-from-server"
 import IconPlus from "@/shared/assets/icons/plus.svg?react"
+import { getFriendsState } from "@/entities/friends"
+import { loadAccessesFromServer } from "@/features/load-accesses-from-server"
+import { setAccessesInServer } from "@/features/set-accesses-in-server"
+import { deleteAccessesInServer } from "@/features/delete-accesses-in-server"
 
 export function AccountDocumentsList() {
     const navigate = useNavigate()
@@ -18,6 +22,10 @@ export function AccountDocumentsList() {
     const [documentPopup, setDocumentPopup] = useState(false)
     const [docs, setDocs] = useState([])
     const [inputDocName, setInputDocName] = useState("")
+    const [accessPopup, setAccessPopup] = useState(false)
+    const friends = useSelector(getFriendsState)
+    const [accesses, setAccesses] = useState([])
+    const [documentId, setDocumentId] = useState(0)
 
     const handleLoadDocs = async () => {
         const response = await loadAllDocsFromServer(token)
@@ -37,6 +45,23 @@ export function AccountDocumentsList() {
     const handleDeleteDoc = async (docId) => {
         await deleteFromServer(token, docId)
         handleLoadDocs()
+    }
+
+    const handleLoadAccesses = async (docId) => {
+        const response = await loadAccessesFromServer(token, docId)
+        setAccesses(response != undefined ? response : [])
+    }
+
+    const handleSetAccesses = async () => {
+        await setAccessesInServer(token, accesses)
+    }
+
+    const handleDeleteAccesses = async (docId) => {
+        await deleteAccessesInServer(token, docId)
+    }
+
+    const handleAddAccess = (docId, userId, userName, statusId) => {
+        setAccesses(prev => [...prev, {document_id: docId, user_id: userId, user_name: userName, status_id: statusId}])
     }
 
     useEffect(()=>{
@@ -67,6 +92,78 @@ export function AccountDocumentsList() {
                     />
                 )
             }
+            {
+                accessPopup && (
+                    <Popup
+                        handleClose={ () => setAccessPopup(false) }
+                        content={
+                            <div className="popup-access">
+                                <div className="accesses">
+                                    {
+                                        accesses.map( (ac) => (
+                                            <div
+                                                className="access-item"
+                                                key={ac.user_id}
+                                            >
+                                                <p>{ac.user_name}</p>
+                                                <p
+                                                    onClick={
+                                                        () => setAccesses(accesses.map(newAc => {
+                                                            if (newAc.user_id == ac.user_id) {
+                                                                return {...newAc, status_id: newAc.status_id === 1 ? 2 : 1}
+                                                            }
+                                                            return newAc
+                                                        }))
+                                                    }
+                                                    style={{marginLeft:"10px", marginRight:"20px"}}>{ac.status_id}</p>
+                                                <Button
+                                                    text="Delete"
+                                                    handleClick={ () => setAccesses(accesses.filter( access => access.user_id !== ac.user_id)) }
+                                                />
+                                            </div>
+                                        ) )
+                                    }
+                                </div>
+                                <div className="friends-for-access">
+                                    {
+                                        friends.map( (friend) => (
+                                            friend.friendship_status == 2 && !accesses.some( ac => ac.user_id === friend.id ) ?
+                                                <div
+                                                    key={friend.id}
+                                                    className="friend-for-access-item"
+                                                >
+                                                    <p>{friend.name}</p>
+                                                    <Button
+                                                        text="Add a permition"
+                                                        handleClick={ () => handleAddAccess(documentId, friend.id, friend.name, 2) }
+                                                    />
+                                                </div> : null
+                                        ))
+                                    }
+                                </div>
+                                <div className="popup-buttons">
+                                    <Button
+                                        text="Close"
+                                        handleClick={ () => setAccessPopup(false)}
+                                    />
+                                    <Button
+                                        text="Save"
+                                        handleClick={ async () => {
+                                            if (accesses.length > 0) {
+                                                await handleSetAccesses()
+                                            } else {
+                                                await handleDeleteAccesses(documentId)
+                                            }
+                                            await handleLoadDocs()
+                                            setAccessPopup(false)
+                                        }}
+                                    />
+                                </div>
+                            </div>
+                        }
+                    />
+                )
+            }
             <div className="documents-add-button-container">
                 <div className="button-padding"/>
                 <Button
@@ -84,10 +181,12 @@ export function AccountDocumentsList() {
                 {
                     docs.map( (doc) => (
                         <DocumentItem
-                            key={doc.name}
+                            key={doc.id}
                             name={doc.name}
                             handleClick={ () => handleOpenDoc(doc.name) }
                             handleDelete={ () => handleDeleteDoc(doc.id) }
+                            handleChangeAccess={ () => {handleLoadAccesses(doc.id); setDocumentId(doc.id); setAccessPopup(true)} }
+                            docAccess={doc.is_public}
                         />
                     ))
                 }

@@ -34,3 +34,17 @@
 .popup-document {
     padding: 10px;
 }
+
+.popup-access {
+    padding: 10px;
+}
+
+.friend-for-access-item {
+    display: flex;
+    align-items: center;
+}
+
+.access-item {
+    display: flex;
+    align-items: center;
+}
