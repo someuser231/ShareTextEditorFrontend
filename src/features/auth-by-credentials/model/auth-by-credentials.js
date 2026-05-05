@@ -11,11 +11,13 @@ export const authByCredentials = createAsyncThunk(
                 "/login", "POST",
                 JSON.stringify({name: name, password: password})
             )
+            
             const user = userType({
                 email: response.email,
                 name: response.name,
                 token: response.token
             })
+
             dispatch(setUser(user))
         } catch (err) {
             return rejectWithValue(err.message)
