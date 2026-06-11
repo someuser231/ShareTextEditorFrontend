@@ -1,14 +1,1 @@
-.registerfrom {
-    display: flex;
-    flex-direction: column;
-    width: 300px;
-    height: 500px;
-    justify-content: space-around;
-    text-align: center;
-    padding: 2em;
-    box-shadow: 3px 3px 15px var(--shadow-dark);
-}
-
-.registerfrom h1 {
-    margin-bottom: 1em;
-}
+/* auth-card base is defined in index.css */

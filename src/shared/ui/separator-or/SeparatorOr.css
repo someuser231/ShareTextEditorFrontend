@@ -1,14 +1,13 @@
 .separatoror {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: 12px;
 }
 
-.separatoror hr {
-    flex: 1;
-}
+.separatoror hr   { flex: 1; }
 
 .separatoror p {
-    line-height: 1;
-    width: 4em;
+    font-size: 0.82em;
+    color: var(--c-text-3);
+    white-space: nowrap;
 }

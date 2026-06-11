@@ -1,19 +1,67 @@
 .button {
-    border: none;
-    border-radius: 100px;
-    background: #fcfaeb;
-    cursor: pointer;
-    box-shadow: 0 0 5px var(--shadow-dark);
-    width: fit-content;
-    padding: 10px 30px;
-    color: var(--text-dark);
-    font-weight: bold;
-    transform: scale(1);
-    transition: 0.2s;
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: none;
+    border-radius: var(--r-full);
+    cursor: pointer;
+    font-size: 0.92em;
+    font-weight: 600;
+    padding: 9px 20px;
+    width: fit-content;
+    white-space: nowrap;
+    user-select: none;
+    font-family: inherit;
+    transition:
+        background var(--t-fast),
+        box-shadow var(--t-fast),
+        transform var(--t-fast),
+        color var(--t-fast),
+        border-color var(--t-fast);
 }
 
-.button:hover {
-    transform: scale(1.1);
+.button:active { transform: scale(0.97); }
+
+/* Primary — accent fill */
+.button--primary {
+    background: var(--c-accent);
+    color: #fff;
+    box-shadow: var(--s-sm);
+}
+.button--primary:hover {
+    background: var(--c-accent-hover);
+    box-shadow: var(--s-md);
+}
+
+/* Secondary — outlined */
+.button--secondary {
+    background: var(--c-surface);
+    color: var(--c-text);
+    border: 1.5px solid var(--c-border);
+}
+.button--secondary:hover {
+    background: var(--c-hover);
+    border-color: var(--c-border-2);
+}
+
+/* Ghost — transparent */
+.button--ghost {
+    background: transparent;
+    color: var(--c-text-2);
+}
+.button--ghost:hover {
+    background: var(--c-hover);
+    color: var(--c-text);
+}
+
+/* Danger — destructive */
+.button--danger {
+    background: var(--c-danger-dim);
+    color: var(--c-danger);
+    border: 1.5px solid transparent;
+}
+.button--danger:hover {
+    background: var(--c-danger);
+    color: #fff;
 }

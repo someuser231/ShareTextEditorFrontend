@@ -6,7 +6,7 @@ export const deleteAuthToken = createAsyncThunk(
     async (_, thunkApi) => {
         const { rejectWithValue, dispatch } = thunkApi
         try {
-            dispatch(removeUser)
+            dispatch(removeUser())
         } catch (err) {
             return rejectWithValue(err)
         }

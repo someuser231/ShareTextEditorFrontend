@@ -1,57 +1,184 @@
 .root-markdown-editor {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+    background: var(--c-surface);
+}
+
+/* ── Sidebar ────────────────────────────────────── */
+.editor-sidebar {
+    width: 220px;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
+    background: var(--c-surface);
+    border-right: 1px solid var(--c-border);
+    overflow: hidden;
 }
 
-.editor-place {
-    flex-grow: 1;
-    display: grid;
-    gap: 30px;
-    grid-template-columns: repeat(3, 1fr);
-    justify-content: center;
-    min-height: 0;
+/* Gradient header (brand + doc name) */
+.editor-sidebar-header {
+    background: linear-gradient(145deg, #5b5ef4 0%, #7c3aed 55%, #a855f7 100%);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
 }
 
-.codemirror-editor {
-    grid-column: 2/3;
-    grid-row: 1;
-    min-height: 0;
-    width: 900px;
-    justify-self: center;
-    box-sizing: border-box;
-    box-shadow: 0 0 15px var(--shadow-dark);
+.editor-sidebar-header::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    pointer-events: none;
 }
 
-.side-menu {
-    margin-top: 15px;
-    margin-bottom: 15px;
-    max-width: 400px;
-    box-shadow: 0 0 15px var(--shadow-dark);
-    box-sizing: border-box;
-    padding: 20px 0;
-}
-
-.history {
-    overflow-y: auto;
-    grid-column: 1;
-    grid-row: 1;
-    background-color: white;
-    border-radius: 0 20px 20px 0;
-}
-
-.advertisement {
-    grid-column: 3/3;
-    grid-row: 1;
-    background-color: white;
-    border-radius: 20px 0 0 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    justify-self: self-end;
+/* Brand — back to account */
+.editor-sidebar-brand {
+    display: block;
     width: 100%;
+    padding: 18px 20px 4px;
+    font-size: 1.08em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    position: relative;
+    z-index: 1;
+    transition: background var(--t-fast);
+}
+
+.editor-sidebar-brand:hover { background: rgba(255, 255, 255, 0.10); }
+.editor-sidebar-brand span:first-child { color: #fff; }
+.editor-sidebar-brand span:last-child  { color: rgba(255, 255, 255, 0.60); }
+
+/* Document name */
+.editor-sidebar-docname {
+    padding: 4px 20px 16px;
+    font-size: 0.88em;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.70);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    position: relative;
+    z-index: 1;
+}
+
+/* Section (Save / Load) */
+.editor-sidebar-section {
+    padding: 14px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-bottom: 1px solid var(--c-border);
+    flex-shrink: 0;
+}
+
+.editor-sidebar-label {
+    display: block;
+    font-size: 0.75em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--c-text-3);
+    padding: 0 6px;
+    margin-bottom: 4px;
+}
+
+.editor-sidebar-btn {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    border-radius: var(--r-sm);
+    background: transparent;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 500;
+    color: var(--c-text-2);
+    text-align: left;
+    font-family: inherit;
+    text-transform: none;
+    letter-spacing: normal;
+    transition: background var(--t-fast), color var(--t-fast);
+}
+.editor-sidebar-btn:hover {
+    background: var(--c-accent-dim);
+    color: var(--c-accent);
+}
+
+/* History — fills remaining space */
+.editor-sidebar-history {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ── Main area ──────────────────────────────────── */
+.editor-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.editor-writing-area {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Gradient accent strip at top of writing area */
+.editor-writing-area::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #5b5ef4, #a855f7);
+    z-index: 10;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+/* ── Responsive ─────────────────────────────────── */
+@media (max-width: 768px) {
+    .root-markdown-editor { flex-direction: column; }
+
+    .editor-sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        border-right: none;
+        border-bottom: 1px solid var(--c-border);
+        max-height: 44px;
+        overflow: hidden;
+    }
+
+    .editor-sidebar-header {
+        display: contents;
+    }
+
+    .editor-sidebar-brand {
+        border-bottom: none;
+        border-right: 1px solid var(--c-border);
+        padding: 10px 14px;
+    }
+    .editor-sidebar-brand span:first-child { color: var(--c-accent); }
+    .editor-sidebar-brand span:last-child  { color: var(--c-text); }
+
+    .editor-sidebar-docname,
+    .editor-sidebar-section,
+    .editor-sidebar-history { display: none; }
 }

@@ -1,24 +1,25 @@
 .friend-item {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    background-color: white;
-    border-bottom: 1px solid var(--separator-dark);
-    padding: 20px 30px;
+    gap: 8px;
+    padding: 9px 8px;
+    border-radius: var(--r-sm);
+    transition: background var(--t-fast);
 }
 
+.friend-item:hover { background: var(--c-hover); }
+
 .friend-item > p {
-    cursor: default;
+    flex: 1;
+    font-size: 0.93em;
+    color: var(--c-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .accept-buttons-container {
-    width: 100px;
     display: flex;
-    justify-content: space-between;
-}
-
-@media (prefers-color-scheme: dark) {
-    .friend-item {
-        background-color: var(--background-dark);
-    }
+    gap: 4px;
+    flex-shrink: 0;
 }

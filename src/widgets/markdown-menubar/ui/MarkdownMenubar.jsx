@@ -8,7 +8,6 @@ import { saveToServer } from "@/features/save-to-server"
 import { buildDocument, getDocumentState, setDocument } from "@/entities/document"
 import { getUserToken } from "@/entities/user"
 import IconHistory from "@/shared/assets/icons/history.svg?react"
-import IconAccount from "@/shared/assets/icons/account.svg?react"
 import { loadFromDevice } from "@/features/load-from-device"
 import { getDocExt } from "@/features/get-doc-ext"
 import { Button, Popup } from "@/shared/ui"
@@ -21,12 +20,12 @@ export function MarkdownMenubar({ editorTextRef, handleHistory }) {
     const token = useSelector(getUserToken)
     const [saveToServerPopup, setSaveToServerPopup] = useState(false)
     const [inputPatchName, setInputPatchName] = useState("")
-    const [searchParams] = useSearchParams();
- 
-    useEffect(()=>{
+    const [searchParams] = useSearchParams()
+
+    useEffect(() => {
         const docId = searchParams.get("doc")
         if (docId != null) {
-            dispatch(loadFromServer({ token: token, docId: parseInt(docId) }))
+            dispatch(loadFromServer({ token, docId: parseInt(docId) }))
         }
     }, [])
 
@@ -41,99 +40,88 @@ export function MarkdownMenubar({ editorTextRef, handleHistory }) {
         return newDoc
     }
 
-    const handleSaveToDevice = () =>{
-        const newDoc = setDoc()
-        saveToDevice(newDoc)
-    }
+    const handleSaveToDevice = () => saveToDevice(setDoc())
 
     const handleSaveToServer = async () => {
         const newDoc = setDoc()
-        await saveToServer({ token: token, doc: newDoc, needCreate: doc.id <= 0, patchName: inputPatchName})
+        await saveToServer({ token, doc: newDoc, needCreate: doc.id <= 0, patchName: inputPatchName })
         handleLoadFromServer()
     }
 
     const handleLoadFromServer = () => {
-        dispatch(loadFromServer({ token: token, docName: doc.name }))
+        dispatch(loadFromServer({ token, docName: doc.name }))
     }
 
     const handleLoadFromDevice = (file) => {
         dispatch(loadFromDevice({ file }))
     }
 
-    const handleBackToAccount = () => {
-        navigate("/account")
-    }
-
     return (
         <div className="markdown-menubar" ref={menubarRef}>
-            {
-                saveToServerPopup && (
-                    <Popup
-                        handleClose={ () => setSaveToServerPopup(false) }
-                        content={
-                            <div className="popup-save-to-server">
-                                <p>Save?</p>
-                                <input onChange={(e) => setInputPatchName(e.target.value)}/>
-                                <div className="popup-buttons">
-                                    <Button
-                                        text="No"
-                                        handleClick={ () => setSaveToServerPopup(false) }
-                                    />
-                                    <Button
-                                        text="Yes"
-                                        handleClick={ () => {handleSaveToServer(); setSaveToServerPopup(false)} }
-                                    />
-                                </div>
+            {saveToServerPopup && (
+                <Popup
+                    handleClose={ () => setSaveToServerPopup(false) }
+                    content={
+                        <div className="popup-body">
+                            <h3>Save version</h3>
+                            <div className="field">
+                                <label>Version name (optional)</label>
+                                <input
+                                    placeholder="e.g. final draft…"
+                                    onChange={ (e) => setInputPatchName(e.target.value) }
+                                />
                             </div>
-                        }
-                    />
-                )
-            }
-            <div className="markdown-menubar-left">
-                <div className="menubar-icons">
-                    <IconHistory
-                        className="action-icon icon-history"
-                        onClick={ handleHistory }
-                    />
-                    <IconAccount
-                        className="action-icon"
-                        onClick={ handleBackToAccount }
-                    />
-                </div>
-                <div className="menubar-sl">
-                    <div className="save-block">
-                        <p>Save...</p>
-                        <div className="dropdown save-panel">
-                            <label onClick={ handleSaveToDevice }>
-                                to device
-                            </label>
-                            <label onClick={ () => setSaveToServerPopup(true) }>
-                                to server
-                            </label>
+                            <div className="popup-buttons">
+                                <Button text="Cancel" variant="ghost"   handleClick={ () => setSaveToServerPopup(false) }/>
+                                <Button text="Save"   variant="primary" handleClick={ () => { handleSaveToServer(); setSaveToServerPopup(false) } }/>
+                            </div>
                         </div>
+                    }
+                />
+            )}
+
+            {/* Brand — links back to account */}
+            <button className="menubar-brand" onClick={ () => navigate("/account") }>
+                <span>Share</span><span>Text</span>
+            </button>
+
+            <div className="menubar-sep"/>
+
+            {/* File menus */}
+            <div className="menubar-menus">
+                <div className="menu-item">
+                    <span>Save</span>
+                    <div className="dropdown">
+                        <label onClick={ handleSaveToDevice }>To device</label>
+                        <label onClick={ () => setSaveToServerPopup(true) }>To server</label>
                     </div>
-                    <div className="load-block">
-                        <p>Load...</p>
-                        <div className="dropdown load-panel">
-                            <input
-                                id="hidden-file-input"
-                                type="file"
-                                onChange={ (e) => handleLoadFromDevice(e.target.files[0]) }
-                            />
-                            <label 
-                                htmlFor="hidden-file-input"
-                            >
-                                from device
-                            </label>
-                            <label onClick={ handleLoadFromServer }>
-                                from server
-                            </label>
-                    </div>
+                </div>
+                <div className="menu-item">
+                    <span>Load</span>
+                    <div className="dropdown">
+                        <input
+                            id="hidden-file-input"
+                            type="file"
+                            onChange={ (e) => handleLoadFromDevice(e.target.files[0]) }
+                        />
+                        <label htmlFor="hidden-file-input">From device</label>
+                        <label onClick={ handleLoadFromServer }>From server</label>
                     </div>
                 </div>
             </div>
-            <p>{doc.name}.{getDocExt(doc.type)}</p>
-            <div className="markdown-menubar-right"/>
+
+            {/* Document title — centered */}
+            <p className="menubar-title">
+                {doc.name ? `${doc.name}.${getDocExt(doc.type)}` : "Untitled"}
+            </p>
+
+            {/* Right: history toggle */}
+            <div className="menubar-right">
+                <IconHistory
+                    className="action-icon icon-history"
+                    onClick={ handleHistory }
+                />
+            </div>
         </div>
     )
 }

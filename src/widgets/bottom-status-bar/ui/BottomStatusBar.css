@@ -1,5 +1,22 @@
 .bottom-status-bar {
-    background-color: var(--menubar-light);
-    z-index: 10;
-    border-top: 1px solid var(--separator-dark)
+    height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 20px;
+    background: var(--c-surface);
+    border-top: 1px solid var(--c-border);
+    flex-shrink: 0;
+}
+
+.status-item {
+    font-size: 0.82em;
+    font-weight: 500;
+    color: var(--c-text-2);
+}
+
+.status-sep {
+    font-size: 0.82em;
+    color: var(--c-text-3);
+    opacity: 0.5;
 }

@@ -2,7 +2,7 @@ import { Input, Button } from "@/shared/ui"
 import { useState } from "react"
 import { authByCredentials } from "../model/auth-by-credentials"
 import { useDispatch } from "react-redux"
-import { useNavigate } from "react-router"
+import { useNavigate, Link } from "react-router"
 
 export function AuthByCredentials() {
     const [login, setLogin] = useState("")
@@ -13,10 +13,8 @@ export function AuthByCredentials() {
 
     const handleLogin = async () => {
         try {
-            const result = await dispatch(authByCredentials({name: login, password: password})).unwrap()
-            return (
-                navigate("/account", {replace: true})
-            )
+            await dispatch(authByCredentials({ name: login, password: password })).unwrap()
+            navigate("/account", { replace: true })
         } catch (err) {
             console.error(err)
         }
@@ -24,20 +22,29 @@ export function AuthByCredentials() {
 
     return (
         <>
-            <Input
-                ph={"Login..."}
-                value={login}
-                handleChange={ (e) => setLogin(e.target.value) }
-            />
-            <Input
-                ph={"Password..."}
-                value={password}
-                handleChange={ (e) => setPassword(e.target.value) }
-            />
+            <div className="field">
+                <label>Username</label>
+                <Input
+                    ph={"Enter your username"}
+                    value={login}
+                    handleChange={ (e) => setLogin(e.target.value) }
+                />
+            </div>
+            <div className="field">
+                <label>Password</label>
+                <Input
+                    ph={"Enter your password"}
+                    value={password}
+                    handleChange={ (e) => setPassword(e.target.value) }
+                    type="password"
+                />
+            </div>
             <Button
                 text={"Log In"}
+                variant="primary"
                 handleClick={ handleLogin }
             />
+            <p>No account? <Link to="/register">Register</Link></p>
         </>
     )
 }

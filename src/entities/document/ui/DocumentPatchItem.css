@@ -1,30 +1,43 @@
 .document-patch-item {
     display: flex;
-    cursor: pointer;
     align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--separator-dark);
+    cursor: pointer;
+    padding: 11px 14px;
+    gap: 8px;
+    transition: background var(--t-fast);
+    border-bottom: 1px solid var(--c-border);
 }
 
-.document-patch-item:hover {
-    background-color: #c7c7c7;
-}
+.document-patch-item:hover { background: var(--c-hover); }
 
-.author-and-date-block {
-    padding: 10px 10px;
-}
+.author-and-date-block { min-width: 0; flex: 1; }
 
 .author {
-    margin-bottom: 15px;
+    font-size: 0.92em;
+    font-weight: 600;
+    color: var(--c-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.date {
+    font-size: 0.82em;
+    color: var(--c-text-3);
+    margin-top: 2px;
 }
 
 .name-block {
     display: flex;
-    flex: 1;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
 }
 
 .name {
-    font-weight: bold;
+    font-size: 0.85em;
+    color: var(--c-text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 80px;
 }

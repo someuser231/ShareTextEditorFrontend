@@ -7,16 +7,24 @@ import { EditorView, minimalSetup } from "codemirror"
 import ReactCodeMirror from "@uiw/react-codemirror"
 import { editorHighlight } from "../config/editor-highlight"
 import { hideMarkdownMarkers } from "../lib/hide-markdown-markers"
+import { useRef } from "react"
 import { useSelector } from "react-redux"
 import { getDocumentAccessDate, getDocumentBody } from "@/entities/document"
 
-export function MarkdownCodeMirror({ editorTextRef }) {
-    editorTextRef.current = useSelector(getDocumentBody)
-    
+export function MarkdownCodeMirror({ editorTextRef, onTextChange }) {
+    const body       = useSelector(getDocumentBody)
+    const accessDate = useSelector(getDocumentAccessDate)
+
+    const syncedAt = useRef(null)
+    if (syncedAt.current !== accessDate) {
+        syncedAt.current      = accessDate
+        editorTextRef.current = body
+    }
+
     return (
         <ReactCodeMirror
-            key={useSelector(getDocumentAccessDate)}
-            value={editorTextRef.current}
+            key={accessDate}
+            value={body}
             basicSetup={false}
             className="codemirror-wrap"
             extensions={[
@@ -30,7 +38,10 @@ export function MarkdownCodeMirror({ editorTextRef }) {
                 EditorView.lineWrapping,
                 hideMarkdownMarkers
             ]}
-            onChange={(value) => editorTextRef.current = value}
+            onChange={(value) => {
+                editorTextRef.current = value
+                onTextChange?.(value)
+            }}
         />
     )
 }

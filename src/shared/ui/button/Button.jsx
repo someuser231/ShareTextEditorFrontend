@@ -1,9 +1,12 @@
 import "./Button.css"
 
-export function Button({ text, icon, handleClick }) {
+export function Button({ text, icon, handleClick, variant = "secondary" }) {
     return (
-        <button className="button"
-            onClick={ handleClick }
-        >{icon}{text}</button>
+        <button
+            className={`button button--${variant}`}
+            onClick={handleClick}
+        >
+            {icon}{text}
+        </button>
     )
 }
