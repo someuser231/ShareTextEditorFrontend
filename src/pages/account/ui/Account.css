@@ -5,7 +5,6 @@
     overflow: hidden;
 }
 
-/* ── Sidebar ──────────────────────────────────── */
 .account-sidebar {
     width: 260px;
     flex-shrink: 0;
@@ -16,7 +15,6 @@
     overflow: hidden;
 }
 
-/* ── Main docs area ───────────────────────────── */
 .account-docs {
     flex: 1;
     min-width: 0;
@@ -26,7 +24,6 @@
     background: var(--c-bg);
 }
 
-/* ── Responsive ───────────────────────────────── */
 @media (max-width: 768px) {
     .root-account    { flex-direction: column; }
 

@@ -10,6 +10,7 @@ import { loadFromServer } from "@/features/load-from-server"
 import { loadFromDevice } from "@/features/load-from-device"
 import { getDocExt } from "@/features/get-doc-ext"
 import { Button, Popup } from "@/shared/ui"
+import IconCross from "@/shared/assets/icons/cross.svg?react"
 import { HistoryPanel } from "@/widgets/history-panel"
 import { MarkdownCodeMirror } from "@/widgets/markdown-code-mirror"
 import { BottomStatusBar } from "@/widgets/bottom-status-bar"
@@ -29,12 +30,12 @@ export function Editor() {
         chars: text ? text.length : 0,
     })
 
-    const [stats, setStats] = useState(() => calcStats(body))
+    const [stats,       setStats]       = useState(() => calcStats(body))
+    const [savePopup,   setSavePopup]   = useState(false)
+    const [patchName,   setPatchName]   = useState("")
+    const [sidebarOpen, setSidebarOpen] = useState(false)
 
     useEffect(() => { setStats(calcStats(body)) }, [body])
-
-    const [savePopup,  setSavePopup]  = useState(false)
-    const [patchName,  setPatchName]  = useState("")
 
     useEffect(() => {
         const docId = searchParams.get("doc")
@@ -89,7 +90,9 @@ export function Editor() {
                 />
             )}
 
-            <div className="editor-sidebar">
+            {sidebarOpen && <div className="editor-backdrop" onClick={ () => setSidebarOpen(false) }/>}
+
+            <div className={`editor-sidebar${sidebarOpen ? " editor-sidebar--open" : ""}`}>
                 <div className="editor-sidebar-header">
                     <button className="editor-sidebar-brand" onClick={ () => navigate("/account") }>
                         <span>Share</span><span>Text</span>
@@ -97,35 +100,47 @@ export function Editor() {
                     <div className="editor-sidebar-docname" title={docTitle}>
                         {docTitle}
                     </div>
-                </div>
-
-                <div className="editor-sidebar-section">
-                    <span className="editor-sidebar-label">Save</span>
-                    <button className="editor-sidebar-btn" onClick={ handleSaveDevice }>
-                        To device
-                    </button>
-                    <button className="editor-sidebar-btn" onClick={ () => setSavePopup(true) }>
-                        To server
-                    </button>
-                </div>
-
-                <div className="editor-sidebar-section">
-                    <span className="editor-sidebar-label">Load</span>
-                    <label className="editor-sidebar-btn">
-                        <input
-                            type="file"
-                            style={{ display: "none" }}
-                            onChange={ (e) => handleLoadDevice(e.target.files[0]) }
-                        />
-                        From device
-                    </label>
-                    <button className="editor-sidebar-btn" onClick={ handleLoadServer }>
-                        From server
+                    <button className="editor-sidebar-toggle" onClick={ () => setSidebarOpen(o => !o) }>
+                        {sidebarOpen
+                            ? <IconCross/>
+                            : <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                                <line x1="2" y1="5"  x2="16" y2="5"/>
+                                <line x1="2" y1="9"  x2="16" y2="9"/>
+                                <line x1="2" y1="13" x2="16" y2="13"/>
+                              </svg>
+                        }
                     </button>
                 </div>
 
-                <div className="editor-sidebar-history">
-                    <HistoryPanel/>
+                <div className="editor-sidebar-body">
+                    <div className="editor-sidebar-section">
+                        <span className="editor-sidebar-label">Save</span>
+                        <button className="editor-sidebar-btn" onClick={ handleSaveDevice }>
+                            To device
+                        </button>
+                        <button className="editor-sidebar-btn" onClick={ () => setSavePopup(true) }>
+                            To server
+                        </button>
+                    </div>
+
+                    <div className="editor-sidebar-section">
+                        <span className="editor-sidebar-label">Load</span>
+                        <label className="editor-sidebar-btn">
+                            <input
+                                type="file"
+                                style={{ display: "none" }}
+                                onChange={ (e) => handleLoadDevice(e.target.files[0]) }
+                            />
+                            From device
+                        </label>
+                        <button className="editor-sidebar-btn" onClick={ handleLoadServer }>
+                            From server
+                        </button>
+                    </div>
+
+                    <div className="editor-sidebar-history">
+                        <HistoryPanel/>
+                    </div>
                 </div>
             </div>
 

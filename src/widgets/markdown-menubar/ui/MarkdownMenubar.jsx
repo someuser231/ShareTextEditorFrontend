@@ -80,14 +80,12 @@ export function MarkdownMenubar({ editorTextRef, handleHistory }) {
                 />
             )}
 
-            {/* Brand — links back to account */}
             <button className="menubar-brand" onClick={ () => navigate("/account") }>
                 <span>Share</span><span>Text</span>
             </button>
 
             <div className="menubar-sep"/>
 
-            {/* File menus */}
             <div className="menubar-menus">
                 <div className="menu-item">
                     <span>Save</span>
@@ -110,12 +108,10 @@ export function MarkdownMenubar({ editorTextRef, handleHistory }) {
                 </div>
             </div>
 
-            {/* Document title — centered */}
             <p className="menubar-title">
                 {doc.name ? `${doc.name}.${getDocExt(doc.type)}` : "Untitled"}
             </p>
 
-            {/* Right: history toggle */}
             <div className="menubar-right">
                 <IconHistory
                     className="action-icon icon-history"

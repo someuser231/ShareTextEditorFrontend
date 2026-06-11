@@ -7,7 +7,6 @@
     overflow: hidden;
 }
 
-/* Decorative circle */
 .account-main-info::before {
     content: '';
     position: absolute;
@@ -20,7 +19,6 @@
     pointer-events: none;
 }
 
-/* Brand */
 .sidebar-brand {
     padding: 20px 20px 4px;
     font-size: 1.1em;
@@ -33,7 +31,6 @@
 .sidebar-brand span:first-child { color: #fff; }
 .sidebar-brand span:last-child  { color: rgba(255, 255, 255, 0.65); }
 
-/* User profile row */
 .user-profile {
     display: flex;
     align-items: center;
@@ -81,7 +78,6 @@
     margin-top: 2px;
 }
 
-/* Action buttons */
 .profile-actions {
     padding: 0 14px 18px;
     display: flex;
@@ -125,5 +121,4 @@
     color: #fff;
 }
 
-/* Settings popup */
 .popup-body hr { margin: 2px 0; }

@@ -6,6 +6,6 @@ export const loadAllDocsFromServer = async (token) => {
 
         return response
     } catch (err) {
-        return err
+        throw err
     }
 }

@@ -10,7 +10,6 @@
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-/* ─── Design tokens ────────────────────────────────── */
 :root {
     font-size: 16px;
 
@@ -53,7 +52,6 @@
     scrollbar-color: var(--c-border-2) transparent;
 }
 
-/* ─── Dark mode tokens ─────────────────────────────── */
 @media (prefers-color-scheme: dark) {
     :root {
         --c-bg:        #0f172a;
@@ -92,13 +90,11 @@
     .auth-logo { box-shadow: 0 6px 20px rgba(129, 140, 248, 0.45); }
 }
 
-/* ─── Scrollbars ───────────────────────────────────── */
 ::-webkit-scrollbar          { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track    { background: transparent; }
 ::-webkit-scrollbar-thumb    { background: var(--c-border-2); border-radius: var(--r-full); }
 ::-webkit-scrollbar-button   { display: none; }
 
-/* ─── Base ─────────────────────────────────────────── */
 body {
     height: 100%;
     background:
@@ -117,7 +113,6 @@ body {
     padding: 20px;
 }
 
-/* ─── Typography ───────────────────────────────────── */
 h1, h2, h3 {
     color: var(--c-text);
     font-weight: 700;
@@ -146,7 +141,6 @@ label {
 
 hr { border: none; border-top: 1px solid var(--c-border); }
 
-/* ─── Input ────────────────────────────────────────── */
 input {
     display: block;
     width: 100%;
@@ -167,7 +161,6 @@ input:focus {
 
 input::placeholder { color: var(--c-text-3); }
 
-/* ─── Action icons ─────────────────────────────────── */
 .action-icon {
     display: block;
     width: 36px;
@@ -188,9 +181,7 @@ input::placeholder { color: var(--c-text-3); }
 .icon-cross:hover   { background: var(--c-danger-dim); stroke: var(--c-danger); }
 .icon-ok:hover      { background: var(--c-ok-dim); }
 
-/* ─── Shared patterns ──────────────────────────────── */
 
-/* Auth two-column layout */
 .auth-layout {
     display: flex;
     width: min(800px, 100%);
@@ -201,7 +192,6 @@ input::placeholder { color: var(--c-text-3); }
     overflow: hidden;
 }
 
-/* Left branding panel */
 .auth-panel {
     flex: 0 0 280px;
     background: linear-gradient(145deg, #5b5ef4 0%, #7c3aed 58%, #a855f7 100%);
@@ -258,7 +248,6 @@ input::placeholder { color: var(--c-text-3); }
     z-index: 1;
 }
 
-/* Right form panel */
 .auth-form-side {
     flex: 1;
     padding: 52px 44px;
@@ -291,14 +280,12 @@ input::placeholder { color: var(--c-text-3); }
     .auth-form-side { padding: 24px 20px; }
 }
 
-/* Labeled form field */
 .field {
     display: flex;
     flex-direction: column;
     gap: 5px;
 }
 
-/* Generic popup body */
 .popup-body {
     padding: 24px;
     display: flex;
@@ -307,7 +294,6 @@ input::placeholder { color: var(--c-text-3); }
     min-width: 300px;
 }
 
-/* Popup button row (right-aligned) */
 .popup-buttons {
     display: flex;
     justify-content: flex-end;

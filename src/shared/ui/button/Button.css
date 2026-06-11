@@ -23,7 +23,6 @@
 
 .button:active { transform: scale(0.97); }
 
-/* Primary — accent fill */
 .button--primary {
     background: var(--c-accent);
     color: #fff;
@@ -34,7 +33,6 @@
     box-shadow: var(--s-md);
 }
 
-/* Secondary — outlined */
 .button--secondary {
     background: var(--c-surface);
     color: var(--c-text);
@@ -45,7 +43,6 @@
     border-color: var(--c-border-2);
 }
 
-/* Ghost — transparent */
 .button--ghost {
     background: transparent;
     color: var(--c-text-2);
@@ -55,7 +52,6 @@
     color: var(--c-text);
 }
 
-/* Danger — destructive */
 .button--danger {
     background: var(--c-danger-dim);
     color: var(--c-danger);

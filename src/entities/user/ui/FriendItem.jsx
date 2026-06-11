@@ -22,7 +22,7 @@ export function FriendItem({ name, handleDelete, handleAccept, showAccept }) {
                 ) || (
                     <IconTrash
                         className="action-icon icon-trash"
-                        onClick= { handleDelete }
+                        onClick={ handleDelete }
                     />
                 )
             }

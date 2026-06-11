@@ -6,7 +6,6 @@
     overflow: hidden;
 }
 
-/* Header row */
 .docs-header {
     display: flex;
     align-items: center;
@@ -23,7 +22,6 @@
     letter-spacing: -0.01em;
 }
 
-/* Card grid */
 .docs-list {
     flex: 1;
     overflow-y: auto;
@@ -34,7 +32,6 @@
     align-content: start;
 }
 
-/* Empty state */
 .docs-empty {
     grid-column: 1 / -1;
     text-align: center;
@@ -44,7 +41,6 @@
     font-weight: 500;
 }
 
-/* Access popup */
 .popup-access { min-width: 340px; }
 
 .access-list {

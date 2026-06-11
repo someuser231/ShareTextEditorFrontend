@@ -13,7 +13,6 @@
     transition: border-color var(--t-base), box-shadow var(--t-base), transform var(--t-base);
 }
 
-/* Gradient top accent strip */
 .document-item::before {
     content: '';
     position: absolute;
@@ -51,3 +50,14 @@
     justify-content: space-between;
     margin-top: 14px;
 }
+
+.document-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.icon-link { width: 32px; height: 32px; padding: 6px; }
+.icon-link:hover { background: var(--c-accent-dim); stroke: var(--c-accent); }
+
+.icon-ok--copied { width: 32px; height: 32px; padding: 6px; stroke: #22c55e; pointer-events: none; }

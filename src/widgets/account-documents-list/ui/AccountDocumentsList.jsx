@@ -27,6 +27,7 @@ export function AccountDocumentsList() {
     const [accessPopup, setAccessPopup]     = useState(false)
     const [accesses, setAccesses]           = useState([])
     const [documentId, setDocumentId]       = useState(0)
+    const [copiedId, setCopiedId]           = useState(null)
 
     const handleLoadDocs = async () => {
         const response = await loadAllDocsFromServer(token)
@@ -61,6 +62,12 @@ export function AccountDocumentsList() {
         await deleteAccessesInServer(token, docId)
     }
 
+    const handleCopyLink = (docId) => {
+        navigator.clipboard.writeText(`${window.location.origin}/editor?doc=${docId}`)
+        setCopiedId(docId)
+        setTimeout(() => setCopiedId(null), 2000)
+    }
+
     const handleAddAccess = (docId, userId, userName, statusId) => {
         setAccesses(prev => [...prev, { document_id: docId, user_id: userId, user_name: userName, status_id: statusId }])
     }
@@ -70,7 +77,6 @@ export function AccountDocumentsList() {
     return (
         <div className="account-documents-list">
 
-            {/* Create document popup */}
             {documentPopup && (
                 <Popup
                     handleClose={ () => setDocumentPopup(false) }
@@ -93,7 +99,6 @@ export function AccountDocumentsList() {
                 />
             )}
 
-            {/* Access popup */}
             {accessPopup && (
                 <Popup
                     handleClose={ () => setAccessPopup(false) }
@@ -160,7 +165,6 @@ export function AccountDocumentsList() {
                 />
             )}
 
-            {/* Header */}
             <div className="docs-header">
                 <h2>Documents</h2>
                 <Button
@@ -184,7 +188,9 @@ export function AccountDocumentsList() {
                             handleClick={ () => handleOpenDoc(doc.name) }
                             handleDelete={ () => handleDeleteDoc(doc.id) }
                             handleChangeAccess={ () => { handleLoadAccesses(doc.id); setDocumentId(doc.id); setAccessPopup(true) } }
+                            handleCopyLink={ () => handleCopyLink(doc.id) }
                             docAccess={doc.is_public}
+                            copied={copiedId === doc.id}
                         />
                     ))
                 )}

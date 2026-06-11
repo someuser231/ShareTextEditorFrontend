@@ -1,4 +1,4 @@
-import { createSelector, createSlice } from "@reduxjs/toolkit"
+import { createSelector } from "@reduxjs/toolkit"
 
 export const getDocumentState = (state) => state.documentReducer
 
